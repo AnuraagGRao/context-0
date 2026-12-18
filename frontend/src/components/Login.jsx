@@ -27,7 +27,7 @@ export default function Login() {
       const msg =
         err.response?.data?.detail ||
         (err.message === 'Network Error' || !err.response
-          ? `Cannot reach backend (${err.config?.baseURL || 'API'}). Check if context0-backend is still booting on Render.`
+          ? 'Can’t reach the service. Check your connection and try again.'
           : err.message || 'Login failed. Check your credentials.');
       setError(msg);
     } finally {
@@ -50,8 +50,8 @@ export default function Login() {
         {/* Header */}
         <div className="mb-8">
           <div
-            className="inline-flex items-center gap-2 mb-6 text-xs font-medium px-2.5 py-1 rounded-full"
-            style={{ background: 'var(--accent-dim)', color: 'var(--accent-hover)' }}
+            className="inline-flex items-center gap-2 mb-6 text-sm font-medium"
+            style={{ color: 'var(--accent-hover)' }}
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>

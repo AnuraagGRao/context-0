@@ -21,9 +21,9 @@ import QuizResults from './QuizResults';
 
 const DIFFICULTIES = [
   { value: '', label: 'Any Difficulty' },
-  { value: 'easy', label: '🟢 Easy' },
-  { value: 'medium', label: '🟡 Medium' },
-  { value: 'hard', label: '🔴 Hard' },
+  { value: 'easy', label: 'Easy' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'hard', label: 'Hard' },
 ];
 
 export default function Quiz() {
@@ -167,7 +167,7 @@ export default function Quiz() {
             onMouseEnter={e => { if (!loading) e.target.style.background = 'var(--accent-hover)'; }}
             onMouseLeave={e => { e.target.style.background = 'var(--accent)'; }}
           >
-            {loading ? 'Submitting…' : isLast ? 'Finish Quiz' : 'Next →'}
+            {loading ? 'Submitting…' : isLast ? 'Finish Quiz' : 'Next'}
           </button>
         )}
       </div>
@@ -229,7 +229,7 @@ export default function Quiz() {
               <option value="">All Categories</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.icon} {c.name}
+                  {c.name}
                 </option>
               ))}
             </select>
@@ -286,7 +286,7 @@ export default function Quiz() {
             onMouseEnter={e => { if (!loading) e.target.style.background = 'var(--accent-hover)'; }}
             onMouseLeave={e => { e.target.style.background = 'var(--accent)'; }}
           >
-            {loading ? 'Loading…' : 'Start Quiz →'}
+            {loading ? 'Loading…' : 'Start Quiz'}
           </button>
         </div>
       </div>

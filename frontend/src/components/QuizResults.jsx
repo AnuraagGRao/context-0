@@ -9,14 +9,6 @@
 export default function QuizResults({ result, onRetry, onDashboard }) {
   const pct = Math.round(result.accuracy * 100);
 
-  const gradeInfo = () => {
-    if (pct >= 80) return { label: 'Excellent', style: { color: 'var(--success)' } };
-    if (pct >= 60) return { label: 'Good Job', style: { color: 'var(--warning)' } };
-    return { label: 'Keep Practising', style: { color: 'var(--danger)' } };
-  };
-
-  const { label, style } = gradeInfo();
-
   return (
     <div
       className="rounded-xl p-6 max-w-2xl w-full"
@@ -27,14 +19,11 @@ export default function QuizResults({ result, onRetry, onDashboard }) {
     >
       {/* Score header */}
       <div className="mb-6 pb-5" style={{ borderBottom: '1px solid var(--border)' }}>
-        <p className="text-xs font-medium mb-1" style={{ color: 'var(--text-faint)' }}>
-          Results
-        </p>
         <h2
           className="text-2xl font-semibold tracking-tight"
-          style={{ ...style, letterSpacing: '-0.02em' }}
+          style={{ color: 'var(--text-primary)', letterSpacing: '-0.02em' }}
         >
-          {label}
+          Quiz complete
         </h2>
         <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
           {result.score} / {result.total_questions} correct &middot; {pct}% accuracy

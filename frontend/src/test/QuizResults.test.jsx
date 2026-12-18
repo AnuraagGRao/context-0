@@ -43,14 +43,9 @@ describe('QuizResults', () => {
     expect(screen.getByText(/100%/)).toBeInTheDocument()
   })
 
-  it('shows Excellent grade label for >= 80%', () => {
+  it('shows a plain completion heading', () => {
     render(<QuizResults result={perfectResult} onRetry={vi.fn()} onDashboard={vi.fn()} />)
-    expect(screen.getByText('Excellent')).toBeInTheDocument()
-  })
-
-  it('shows Keep Practising label for < 60%', () => {
-    render(<QuizResults result={poorResult} onRetry={vi.fn()} onDashboard={vi.fn()} />)
-    expect(screen.getByText('Keep Practising')).toBeInTheDocument()
+    expect(screen.getByText('Quiz complete')).toBeInTheDocument()
   })
 
   it('calls onRetry when New Quiz button is clicked', async () => {

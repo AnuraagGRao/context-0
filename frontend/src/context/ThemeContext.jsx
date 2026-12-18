@@ -1,11 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const THEMES = ['obsidian', 'cyber', 'arcade'];
-const THEME_ICONS = {
-  obsidian: '🖤',
-  cyber: '⚡',
-  arcade: '🕹️',
-};
 const THEME_NAMES = {
   obsidian: 'Obsidian',
   cyber: 'Cyber',
@@ -14,7 +9,6 @@ const THEME_NAMES = {
 
 const ThemeContext = createContext({
   theme: 'obsidian',
-  themeIcon: '🖤',
   themeName: 'Obsidian',
   setTheme: () => {},
   cycleTheme: () => {},
@@ -45,7 +39,6 @@ export function ThemeProvider({ children }) {
     <ThemeContext.Provider
       value={{
         theme,
-        themeIcon: THEME_ICONS[theme] || '🖤',
         themeName: THEME_NAMES[theme] || theme,
         setTheme,
         cycleTheme,
@@ -56,6 +49,8 @@ export function ThemeProvider({ children }) {
   );
 }
 
+// The provider and its consumer hook intentionally share this context module.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useTheme() {
   return useContext(ThemeContext);
 }

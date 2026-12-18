@@ -14,7 +14,7 @@
   --text-primary:  #F7F8F8;
   --text-body:     #D0D6E0;
   --text-muted:    #8A8F98;
-  --text-faint:    #62666D;
+  --text-faint:    #858B95;
 
   --accent:        #5E6AD2;
   --accent-hover:  #7170FF;
@@ -29,22 +29,22 @@
 }
 
 [data-theme="cyber"] {
-  --bg-base:       #08090E;
-  --bg-panel:      rgba(19, 23, 38, 0.75);
-  --bg-elevated:   rgba(28, 35, 58, 0.85);
-  --bg-hover:      rgba(45, 55, 90, 0.9);
+  --bg-base:       #080A0D;
+  --bg-panel:      #12151B;
+  --bg-elevated:   #1B1F27;
+  --bg-hover:      #262B35;
 
-  --border:        rgba(139, 92, 246, 0.25);
-  --border-strong: rgba(139, 92, 246, 0.5);
+  --border:        #2D333D;
+  --border-strong: #404751;
 
   --text-primary:  #F8FAFC;
   --text-body:     #E2E8F0;
-  --text-muted:    #A5B4FC;
-  --text-faint:    #6366F1;
+  --text-muted:    #A0A6B0;
+  --text-faint:    #858B95;
 
-  --accent:        #8B5CF6;
-  --accent-hover:  #A78BFA;
-  --accent-dim:    rgba(139, 92, 246, 0.2);
+  --accent:        #5E6AD2;
+  --accent-hover:  #7170FF;
+  --accent-dim:    rgba(94, 106, 210, 0.15);
 
   --success:       #10B981;
   --success-dim:   rgba(16, 185, 129, 0.15);
@@ -55,34 +55,29 @@
 }
 
 [data-theme="arcade"] {
-  --bg-base:       #0D0E15;
-  --bg-panel:      #181A28;
-  --bg-elevated:   #212538;
-  --bg-hover:      #2E334D;
+  --bg-base:       #0A0B0E;
+  --bg-panel:      #15171D;
+  --bg-elevated:   #1E2128;
+  --bg-hover:      #2A2E37;
 
-  --border:        #2A2E44;
-  --border-strong: #00FF66;
+  --border:        #333740;
+  --border-strong: #474C56;
 
   --text-primary:  #FFFFFF;
   --text-body:     #DDE2F0;
-  --text-muted:    #A0A8C0;
-  --text-faint:    #68708C;
+  --text-muted:    #A0A6B0;
+  --text-faint:    #858B95;
 
-  --accent:        #00FF66;
-  --accent-hover:  #33FF85;
-  --accent-dim:    rgba(0, 255, 102, 0.18);
+  --accent:        #5E6AD2;
+  --accent-hover:  #7170FF;
+  --accent-dim:    rgba(94, 106, 210, 0.15);
 
-  --success:       #00FF66;
-  --success-dim:   rgba(0, 255, 102, 0.15);
-  --danger:        #FF4365;
-  --danger-dim:    rgba(255, 67, 101, 0.15);
-  --warning:       #FFE600;
-  --warning-dim:   rgba(255, 230, 0, 0.15);
-}
-
-[data-theme="arcade"] body {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
+  --success:       #27A644;
+  --success-dim:   rgba(39, 166, 68, 0.12);
+  --danger:        #E5484D;
+  --danger-dim:    rgba(229, 72, 77, 0.12);
+  --warning:       #E5A00D;
+  --warning-dim:   rgba(229, 160, 13, 0.12);
 }
 
 /* ── Base ─────────────────────────────────────────────────────────── */

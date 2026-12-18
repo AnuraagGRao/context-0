@@ -82,7 +82,9 @@ describe('Quiz', () => {
 
   it('populates the category dropdown from the API', async () => {
     renderQuiz()
-    await waitFor(() => expect(screen.getByText('🔬 Science')).toBeInTheDocument())
+    await waitFor(() =>
+      expect(screen.getByRole('option', { name: 'Science' })).toBeInTheDocument()
+    )
   })
 
   it('shows the first question after clicking Start', async () => {
@@ -144,6 +146,6 @@ describe('Quiz', () => {
     )
     await user.click(screen.getByRole('button', { name: /finish quiz/i }))
 
-    await waitFor(() => expect(screen.getByText('Excellent')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText('Quiz complete')).toBeInTheDocument())
   })
 })

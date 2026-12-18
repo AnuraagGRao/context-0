@@ -53,7 +53,7 @@ export default function Dashboard() {
           Welcome back, {user?.username}
         </h1>
         <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
-          Your learning overview
+          Your quiz activity and results
         </p>
       </div>
 
@@ -209,7 +209,7 @@ export default function Dashboard() {
         onMouseEnter={e => { e.currentTarget.style.background = 'var(--accent-hover)'; }}
         onMouseLeave={e => { e.currentTarget.style.background = 'var(--accent)'; }}
       >
-        Start a Quiz →
+        Start a Quiz
       </Link>
     </div>
   );

@@ -7,7 +7,7 @@ import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
-  const { themeIcon, themeName, cycleTheme } = useTheme();
+  const { themeName, cycleTheme } = useTheme();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -38,10 +38,8 @@ export default function Navbar() {
     <nav
       className="sticky top-0 z-20 border-b"
       style={{
-        background: 'rgba(15,16,17,0.85)',
+        background: 'var(--bg-base)',
         borderColor: 'var(--border)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
         color: 'var(--text-muted)',
       }}
     >
@@ -64,10 +62,11 @@ export default function Navbar() {
             onClick={cycleTheme}
             className="text-xs px-2.5 py-1.5 rounded-md font-medium transition-all hover:bg-white/5 border border-[var(--border)] flex items-center gap-1.5"
             style={{ color: 'var(--text-primary)' }}
-            title={`Current theme: ${themeName} (Click to switch)`}
+            title={`Switch theme. Current theme: ${themeName}`}
+            aria-label={`Switch theme. Current theme: ${themeName}`}
           >
-            <span>{themeIcon}</span>
             <span className="hidden sm:inline text-xs">{themeName}</span>
+            <span className="text-xs sm:hidden">Theme</span>
           </button>
           <div className="w-px h-4 mx-1" style={{ background: 'var(--border-strong)' }} />
           <span className="text-xs hidden sm:block px-2" style={{ color: 'var(--text-faint)' }}>
