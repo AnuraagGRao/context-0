@@ -262,26 +262,26 @@ function renderAppHtml(): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Context0 // Adaptive Edge Intelligence</title>
-  <meta name="description" content="Context0 is an ultra-fast, serverless adaptive quiz platform running on Cloudflare Workers edge compute and Cloudflare D1 distributed SQLite." />
+  <title>Context0 · General knowledge quiz</title>
+  <meta name="description" content="Choose a category, answer five questions, and review your score." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07090e;
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --card-hover: rgba(30, 41, 59, 0.85);
-      --primary: #6366f1;
-      --primary-glow: rgba(99, 102, 241, 0.35);
-      --accent-cyan: #06b6d4;
+      --bg: #0b0d10;
+      --card-bg: #15181d;
+      --card-hover: #1b1f25;
+      --primary: #10b981;
+      --primary-hover: #34d399;
+      --primary-soft: rgba(16, 185, 129, 0.14);
       --accent-emerald: #10b981;
       --accent-rose: #f43f5e;
       --accent-amber: #f59e0b;
       --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-focus: rgba(99, 102, 241, 0.6);
+      --text-muted: #a7adb5;
+      --border: #30353d;
+      --border-focus: rgba(16, 185, 129, 0.65);
       --radius: 16px;
     }
 
@@ -303,60 +303,17 @@ function renderAppHtml(): string {
       position: relative;
     }
 
-    /* Ambient dynamic glow blobs */
-    .ambient-glow {
-      position: fixed;
-      pointer-events: none;
-      border-radius: 50%;
-      filter: blur(120px);
-      z-index: 0;
-      opacity: 0.35;
-      animation: floatGlow 18s ease-in-out infinite alternate;
-    }
-    .glow-1 {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, #6366f1 0%, transparent 70%);
-      top: -100px;
-      left: 10%;
-    }
-    .glow-2 {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
-      bottom: -80px;
-      right: 10%;
-      animation-duration: 22s;
-    }
-
-    @keyframes floatGlow {
-      0% { transform: translateY(0px) scale(1); }
-      100% { transform: translateY(40px) scale(1.1); }
-    }
-
-    /* Subtle background grid */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, transparent 80%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
     header {
       position: relative;
       z-index: 10;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       padding: 1.25rem 2rem;
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      background: rgba(7, 9, 14, 0.65);
+      background: var(--bg);
     }
 
     .brand {
@@ -370,48 +327,39 @@ function renderAppHtml(): string {
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      background: var(--primary);
+      color: #052e22;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 1.1rem;
-      box-shadow: 0 0 16px var(--primary-glow);
     }
     .brand-name {
       font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: -0.5px;
     }
-    .brand-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      background: rgba(6, 182, 212, 0.15);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-    }
-
     .header-actions {
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      margin-left: auto;
     }
 
     .icon-btn {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 40px;
-      height: 40px;
+      min-height: 40px;
+      padding: 0.55rem 0.8rem;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: all 0.2s ease;
-      font-size: 1.1rem;
+      font-size: 0.9rem;
     }
     .icon-btn:hover {
       background: rgba(255, 255, 255, 0.1);
@@ -434,15 +382,9 @@ function renderAppHtml(): string {
     /* Views */
     .view {
       display: none;
-      animation: fadeIn 0.3s ease-out forwards;
     }
     .view.active {
       display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Home View */
@@ -450,41 +392,13 @@ function renderAppHtml(): string {
       text-align: center;
       margin-bottom: 2.5rem;
     }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--accent-emerald);
-      margin-bottom: 1.25rem;
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 8px var(--accent-emerald);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
     .hero-title {
       font-size: clamp(2rem, 5vw, 3.25rem);
       font-weight: 900;
       letter-spacing: -1px;
       line-height: 1.15;
       margin-bottom: 1rem;
-      background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 70%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--text);
     }
     .hero-subtitle {
       font-size: 1.1rem;
@@ -515,23 +429,17 @@ function renderAppHtml(): string {
       border-radius: var(--radius);
       padding: 1.5rem;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      backdrop-filter: blur(16px);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
       display: flex;
       flex-direction: column;
-      position: relative;
-      overflow: hidden;
     }
     .category-card:hover {
       background: var(--card-hover);
       border-color: var(--border-focus);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px -10px var(--primary-glow);
     }
     .category-card.selected {
       border-color: var(--primary);
-      background: rgba(99, 102, 241, 0.15);
-      box-shadow: 0 0 24px var(--primary-glow);
+      background: var(--primary-soft);
     }
     .category-header {
       display: flex;
@@ -539,11 +447,7 @@ function renderAppHtml(): string {
       align-items: center;
       margin-bottom: 0.75rem;
     }
-    .category-icon {
-      font-size: 2rem;
-    }
     .category-count {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.06);
@@ -571,24 +475,21 @@ function renderAppHtml(): string {
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
-      color: white;
+      background: var(--primary);
+      color: #052e22;
       border: none;
       padding: 1rem 2.25rem;
       border-radius: 12px;
       font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 20px var(--primary-glow);
+      transition: background-color 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
     }
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px var(--primary-glow);
-      background: linear-gradient(135deg, #818cf8, #6366f1);
+      background: var(--primary-hover);
     }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.06);
@@ -615,8 +516,6 @@ function renderAppHtml(): string {
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2.5rem;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
 
     .quiz-meta {
@@ -626,7 +525,6 @@ function renderAppHtml(): string {
       margin-bottom: 1.5rem;
     }
     .quiz-progress-text {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
@@ -634,7 +532,6 @@ function renderAppHtml(): string {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--accent-amber);
@@ -655,7 +552,7 @@ function renderAppHtml(): string {
     .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #6366f1, #06b6d4);
+      background: var(--primary);
       transition: width 0.3s ease;
     }
 
@@ -663,11 +560,8 @@ function renderAppHtml(): string {
       margin-bottom: 2rem;
     }
     .question-category-tag {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
-      color: var(--accent-cyan);
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      color: var(--text-muted);
       margin-bottom: 0.5rem;
       display: block;
     }
@@ -691,18 +585,16 @@ function renderAppHtml(): string {
       font-size: 1.05rem;
       text-align: left;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
       display: flex;
       align-items: center;
       gap: 1rem;
     }
     .option-btn:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateX(4px);
+      border-color: var(--border-focus);
     }
     .option-key {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
       font-weight: 700;
       width: 32px;
@@ -719,7 +611,7 @@ function renderAppHtml(): string {
     /* Option States */
     .option-btn.selected {
       border-color: var(--primary);
-      background: rgba(99, 102, 241, 0.2);
+      background: var(--primary-soft);
     }
     .option-btn.correct {
       border-color: var(--accent-emerald) !important;
@@ -747,10 +639,9 @@ function renderAppHtml(): string {
       margin-top: 1.5rem;
       padding: 1.25rem;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.9);
+      background: var(--card-hover);
       border: 1px solid var(--border);
       display: none;
-      animation: fadeIn 0.25s ease-out forwards;
     }
     .explanation-title {
       font-size: 0.85rem;
@@ -772,7 +663,6 @@ function renderAppHtml(): string {
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2.5rem;
-      backdrop-filter: blur(20px);
       text-align: center;
     }
     .results-score-badge {
@@ -783,9 +673,8 @@ function renderAppHtml(): string {
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(15, 23, 42, 0.9) 70%);
+      background: var(--card-bg);
       border: 2px solid var(--primary);
-      box-shadow: 0 0 30px var(--primary-glow);
       margin: 0 auto 1.5rem auto;
     }
     .score-value {
@@ -795,10 +684,8 @@ function renderAppHtml(): string {
       color: #fff;
     }
     .score-label {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
-      color: var(--accent-cyan);
-      letter-spacing: 1px;
+      color: var(--primary);
     }
 
     .results-stats-row {
@@ -819,7 +706,6 @@ function renderAppHtml(): string {
       color: var(--text);
     }
     .stat-label {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 0.25rem;
@@ -880,7 +766,6 @@ function renderAppHtml(): string {
       font-size: 0.95rem;
     }
     .debrief-badge {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       padding: 0.2rem 0.5rem;
       border-radius: 6px;
@@ -910,8 +795,8 @@ function renderAppHtml(): string {
       text-align: left;
     }
     .leaderboard-table th {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
+      font-weight: 600;
       color: var(--text-muted);
       padding: 0.75rem 1rem;
       border-bottom: 1px solid var(--border);
@@ -922,7 +807,6 @@ function renderAppHtml(): string {
       font-size: 0.95rem;
     }
     .rank-cell {
-      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       color: var(--text-muted);
       width: 50px;
@@ -937,8 +821,7 @@ function renderAppHtml(): string {
       padding: 1.5rem;
       text-align: center;
       border-top: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      background: rgba(7, 9, 14, 0.65);
+      background: var(--bg);
       color: var(--text-muted);
       font-size: 0.85rem;
     }
@@ -960,21 +843,16 @@ function renderAppHtml(): string {
   </style>
 </head>
 <body>
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
-  <div class="bg-grid"></div>
-
   <header>
     <a href="/" class="brand">
       <div class="brand-logo">C0</div>
       <div>
         <div class="brand-name">Context0</div>
       </div>
-      <span class="brand-tag">D1 EDGE</span>
     </a>
     <div class="header-actions">
-      <button class="icon-btn" id="soundToggleBtn" title="Toggle Sound">🔊</button>
-      <button class="icon-btn" id="leaderboardBtn" title="Leaderboard">🏆</button>
+      <button class="icon-btn" id="soundToggleBtn" type="button" title="Toggle sound" aria-label="Toggle sound" aria-pressed="true">Sound on</button>
+      <button class="icon-btn" id="leaderboardBtn" type="button" title="Open leaderboard">Leaderboard</button>
     </div>
   </header>
 
@@ -982,19 +860,14 @@ function renderAppHtml(): string {
     <!-- VIEW 1: HOME & CATEGORY SELECTOR -->
     <section id="viewHome" class="view active">
       <div class="hero">
-        <div class="hero-badge">
-          <span class="pulse-dot"></span>
-          <span>Cloudflare Edge Native • Sub-15ms Latency</span>
-        </div>
-        <h1 class="hero-title">Adaptive Intelligence at the Edge</h1>
+        <h1 class="hero-title">General knowledge quiz</h1>
         <p class="hero-subtitle">
-          Test your cognitive recall across curated domains with spaced retrieval algorithms powered by Cloudflare Workers & D1 distributed SQLite.
+          Choose a category, answer five questions, and review your score.
         </p>
       </div>
 
       <div class="section-title">
-        <span>Select Category</span>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);" id="categoryStatus">Loaded</span>
+        <span>Choose a category</span>
       </div>
 
       <div class="categories-grid" id="categoriesGrid">
@@ -1003,8 +876,7 @@ function renderAppHtml(): string {
 
       <div class="action-panel">
         <button class="btn-primary" id="startQuizBtn">
-          <span>Launch Quiz Session</span>
-          <span>⚡</span>
+          <span>Start quiz</span>
         </button>
       </div>
     </section>
@@ -1015,8 +887,7 @@ function renderAppHtml(): string {
         <div class="quiz-meta">
           <span class="quiz-progress-text" id="quizProgressText">Question 1 of 5</span>
           <div class="quiz-streak" id="streakBadge" style="display: none;">
-            <span>🔥</span>
-            <span id="streakCount">0 Streak</span>
+            <span id="streakCount">0 streak</span>
           </div>
         </div>
 
@@ -1025,7 +896,7 @@ function renderAppHtml(): string {
         </div>
 
         <div class="question-card">
-          <span class="question-category-tag" id="questionCategory">CATEGORY</span>
+          <span class="question-category-tag" id="questionCategory">Category</span>
           <h2 class="question-text" id="questionText">Loading question...</h2>
         </div>
 
@@ -1035,8 +906,7 @@ function renderAppHtml(): string {
 
         <div class="explanation-panel" id="explanationPanel">
           <div class="explanation-title">
-            <span id="explanationIcon">💡</span>
-            <span id="explanationStatus">Spaced Retrieval Note</span>
+            <span id="explanationStatus">Explanation</span>
           </div>
           <div class="explanation-text" id="explanationText"></div>
         </div>
@@ -1048,35 +918,35 @@ function renderAppHtml(): string {
       <div class="results-container">
         <div class="results-score-badge">
           <div class="score-value" id="finalScoreVal">0</div>
-          <div class="score-label">POINTS</div>
+          <div class="score-label">Points</div>
         </div>
 
-        <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem;" id="resultsTitle">Session Complete</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;" id="resultsSubtitle">Precision evaluation generated from Cloudflare edge compute.</p>
+        <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem;" id="resultsTitle">Quiz complete</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;" id="resultsSubtitle">Your score and answer review are below.</p>
 
         <div class="results-stats-row">
           <div class="stat-box">
             <div class="stat-number" id="statAccuracy">0%</div>
-            <div class="stat-label">ACCURACY</div>
+            <div class="stat-label">Accuracy</div>
           </div>
           <div class="stat-box">
             <div class="stat-number" id="statCorrect">0 / 5</div>
-            <div class="stat-label">CORRECT</div>
+            <div class="stat-label">Correct</div>
           </div>
           <div class="stat-box">
             <div class="stat-number" id="statStreak">0</div>
-            <div class="stat-label">MAX STREAK</div>
+            <div class="stat-label">Best streak</div>
           </div>
         </div>
 
         <div class="save-leaderboard-box">
-          <span style="font-size: 0.95rem; font-weight: 600;">Record your run:</span>
-          <input type="text" id="usernameInput" class="username-input" placeholder="Enter Operator Name" maxlength="20" value="Radi" />
+          <span style="font-size: 0.95rem; font-weight: 600;">Save your score:</span>
+          <input type="text" id="usernameInput" class="username-input" placeholder="Enter your name" maxlength="20" value="Radi" />
           <button class="btn-primary" id="saveLeaderboardBtn" style="padding: 0.75rem 1.5rem; font-size: 0.95rem;">Save Score</button>
         </div>
 
         <div class="debrief-accordion">
-          <div class="debrief-title">🧠 Spaced Retrieval Debrief</div>
+          <div class="debrief-title">Answer review</div>
           <div id="debriefList"></div>
         </div>
 
@@ -1092,8 +962,8 @@ function renderAppHtml(): string {
       <div class="quiz-container">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
           <div>
-            <h2 style="font-size: 1.75rem; font-weight: 800;">Global D1 Leaderboard</h2>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Sub-millisecond persistent edge rankings.</p>
+            <h2 style="font-size: 1.75rem; font-weight: 800;">Leaderboard</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Quiz scores ranked by points and accuracy.</p>
           </div>
           <button class="btn-secondary" id="backFromLeaderboardBtn">← Back</button>
         </div>
@@ -1102,17 +972,17 @@ function renderAppHtml(): string {
           <table class="leaderboard-table">
             <thead>
               <tr>
-                <th>RANK</th>
-                <th>OPERATOR</th>
-                <th>SCORE</th>
-                <th>ACCURACY</th>
-                <th>STREAK</th>
-                <th>DOMAIN</th>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+                <th>Streak</th>
+                <th>Category</th>
               </tr>
             </thead>
             <tbody id="leaderboardTbody">
               <tr>
-                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading edge rankings...</td>
+                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading leaderboard...</td>
               </tr>
             </tbody>
           </table>
@@ -1123,7 +993,7 @@ function renderAppHtml(): string {
 
   <footer>
     <p>
-      Context0 Edge v2.0 • Zero Container Cold Starts • Powered by Cloudflare Workers & D1 • 
+      Context0 · General knowledge quiz ·
       <a href="https://anuraaggrao.com" target="_blank" rel="noopener">Anuraag G Rao</a>
     </p>
   </footer>
@@ -1246,11 +1116,15 @@ function renderAppHtml(): string {
 
     // Sound toggle
     const soundBtn = document.getElementById('soundToggleBtn');
-    soundBtn.textContent = audio.muted ? '🔇' : '🔊';
+    const updateSoundButton = () => {
+      soundBtn.textContent = audio.muted ? 'Sound off' : 'Sound on';
+      soundBtn.setAttribute('aria-pressed', String(!audio.muted));
+    };
+    updateSoundButton();
     soundBtn.addEventListener('click', () => {
       audio.muted = !audio.muted;
       localStorage.setItem('c0_muted', audio.muted);
-      soundBtn.textContent = audio.muted ? '🔇' : '🔊';
+      updateSoundButton();
       if (!audio.muted) audio.playClick();
     });
 
@@ -1277,11 +1151,10 @@ function renderAppHtml(): string {
       allCard.className = 'category-card' + (selectedCategory === 'All' ? ' selected' : '');
       allCard.innerHTML = \`
         <div class="category-header">
-          <span class="category-icon">⚡</span>
-          <span class="category-count">25 Qs</span>
+          <span class="category-count">\${categories.reduce((total, category) => total + Number(category.question_count || 0), 0)} questions</span>
         </div>
-        <div class="category-name">Full Spectrum</div>
-        <div class="category-desc">Curated multi-domain challenges combining science, history, tech, and geography.</div>
+        <div class="category-name">All categories</div>
+        <div class="category-desc">Questions from every available category.</div>
       \`;
       allCard.onclick = () => selectCategory('All', allCard);
       container.appendChild(allCard);
@@ -1291,8 +1164,7 @@ function renderAppHtml(): string {
         card.className = 'category-card' + (selectedCategory === cat.name ? ' selected' : '');
         card.innerHTML = \`
           <div class="category-header">
-            <span class="category-icon">\${cat.icon}</span>
-            <span class="category-count">\${cat.question_count} Qs</span>
+            <span class="category-count">\${cat.question_count} questions</span>
           </div>
           <div class="category-name">\${cat.name}</div>
           <div class="category-desc">\${cat.description}</div>
@@ -1314,7 +1186,7 @@ function renderAppHtml(): string {
       audio.playClick();
       const startBtn = document.getElementById('startQuizBtn');
       startBtn.disabled = true;
-      startBtn.innerHTML = '<span>Spinning Edge Worker...</span>';
+      startBtn.textContent = 'Loading questions…';
 
       try {
         const res = await fetch('/api/quiz/start', {
@@ -1333,13 +1205,13 @@ function renderAppHtml(): string {
           showView('viewQuiz');
           renderCurrentQuestion();
         } else {
-          alert('No questions available for this domain.');
+          alert('No questions are available in this category.');
         }
       } catch (err) {
-        alert('Failed to connect to edge worker: ' + err.message);
+        alert('Could not load questions: ' + err.message);
       } finally {
         startBtn.disabled = false;
-        startBtn.innerHTML = '<span>Launch Quiz Session</span><span>⚡</span>';
+        startBtn.textContent = 'Start quiz';
       }
     });
 
@@ -1356,7 +1228,7 @@ function renderAppHtml(): string {
       const streakBadge = document.getElementById('streakBadge');
       if (streak > 0) {
         streakBadge.style.display = 'inline-flex';
-        document.getElementById('streakCount').textContent = \`\${streak} Streak\`;
+        document.getElementById('streakCount').textContent = \`\${streak} streak\`;
       } else {
         streakBadge.style.display = 'none';
       }
@@ -1419,7 +1291,7 @@ function renderAppHtml(): string {
     }
 
     async function submitQuizResults() {
-      document.getElementById('quizProgressText').textContent = 'Grading at Edge...';
+      document.getElementById('quizProgressText').textContent = 'Grading answers…';
       document.getElementById('progressBarFill').style.width = '100%';
 
       try {
@@ -1443,10 +1315,10 @@ function renderAppHtml(): string {
           }
           displayResults(data);
         } else {
-          alert('Grading error: ' + data.error);
+          alert('Could not grade quiz: ' + data.error);
         }
       } catch (e) {
-        alert('Edge communication failure: ' + e.message);
+        alert('Could not submit quiz: ' + e.message);
       }
     }
 
@@ -1456,14 +1328,7 @@ function renderAppHtml(): string {
       document.getElementById('statCorrect').textContent = \`\${data.correctCount} / \${data.totalCount}\`;
       document.getElementById('statStreak').textContent = data.maxStreak;
 
-      const titles = [
-        { min: 100, title: 'Flawless Synchronization' },
-        { min: 80, title: 'High-Velocity Recall' },
-        { min: 60, title: 'Solid Operational Knowledge' },
-        { min: 0, title: 'Edge Debrief Ready' },
-      ];
-      const match = titles.find(t => data.accuracy >= t.min);
-      document.getElementById('resultsTitle').textContent = match.title;
+      document.getElementById('resultsTitle').textContent = 'Quiz complete';
 
       // Render debrief
       const debriefList = document.getElementById('debriefList');
@@ -1477,10 +1342,10 @@ function renderAppHtml(): string {
           <div class="debrief-item-header">
             <span class="debrief-item-q">\${idx + 1}. \${r.text}</span>
             <span class="debrief-badge \${isRight ? 'correct' : 'wrong'}">
-              \${isRight ? 'CORRECT (+' + (100) + ')' : 'MISSED (You picked ' + r.selectedOption + ')'}
+              \${isRight ? 'Correct' : 'Incorrect (you chose ' + r.selectedOption + ')'}
             </span>
           </div>
-          <div style="font-size: 0.85rem; color: #a5b4fc; margin-bottom: 0.25rem;">
+          <div style="font-size: 0.85rem; color: var(--primary); margin-bottom: 0.25rem;">
             Answer: Option \${r.correctOption} — \${r.options[r.correctOption]}
           </div>
           <div class="debrief-explanation">
@@ -1531,7 +1396,7 @@ function renderAppHtml(): string {
 
     async function loadLeaderboard() {
       const tbody = document.getElementById('leaderboardTbody');
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">Querying Cloudflare D1...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">Loading leaderboard...</td></tr>';
 
       try {
         const res = await fetch('/api/leaderboard');
@@ -1541,22 +1406,21 @@ function renderAppHtml(): string {
           data.leaderboard.forEach((row, i) => {
             const tr = document.createElement('tr');
             const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
-            const rankIcon = i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : '';
             tr.innerHTML = \`
-              <td class="rank-cell \${rankClass}">\${rankIcon}#\${i + 1}</td>
+              <td class="rank-cell \${rankClass}">#\${i + 1}</td>
               <td style="font-weight: 700;">\${escapeHtml(row.username)}</td>
-              <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #a5b4fc;">\${row.score}</td>
-              <td style="font-family: 'JetBrains Mono', monospace;">\${row.accuracy}%</td>
-              <td style="font-family: 'JetBrains Mono', monospace;">🔥 \${row.streak}</td>
+              <td style="font-weight: 700; color: var(--primary);">\${row.score}</td>
+              <td>\${row.accuracy}%</td>
+              <td>\${row.streak}</td>
               <td style="font-size: 0.85rem; color: var(--text-muted);">\${row.category}</td>
             \`;
             tbody.appendChild(tr);
           });
         } else {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">No scores yet. Complete a quiz run to claim rank #1!</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">No scores yet. Complete a quiz to appear here.</td></tr>';
         }
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--accent-rose); padding: 2rem;">Error querying leaderboard</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--accent-rose); padding: 2rem;">Could not load the leaderboard.</td></tr>';
       }
     }
 
